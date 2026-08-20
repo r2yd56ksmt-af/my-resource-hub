@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Resource Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f7fb;color:#182033}
+.app{display:flex;min-height:100vh}.side{width:250px;background:#0d1b36;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:30px}.logoIcon{width:44px;height:44px;border-radius:14px;background:#6847f5;display:grid;place-items:center;font-size:23px}.logo b{font-size:19px}.logo small{display:block;color:#b9c2d8;margin-top:3px}
+.nav button{width:100%;border:0;background:transparent;color:#e9edfa;text-align:left;padding:12px;border-radius:11px;font-size:15px;margin:3px 0;cursor:pointer}.nav button:hover,.nav .active{background:#4b3bc5}
+.tools{margin-top:25px;border-top:1px solid #31405c;padding-top:18px}.profile{position:absolute;bottom:20px;display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;background:#e8edf7;color:#64708a;display:grid;place-items:center}
+.main{flex:1;padding:34px;max-width:1500px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.top h1{margin:0 0 5px;font-size:30px}.top p{margin:0;color:#6e778c}.actions{display:flex;gap:10px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:700;cursor:pointer}.primary{background:#5b43e8;color:white}.secondary{background:white;border:1px solid #dce1eb}
+.search{margin:25px 0 20px;background:white;border:1px solid #dce1eb;border-radius:14px;padding:14px 18px;display:flex;gap:10px}.search input{border:0;outline:0;width:100%;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:16px}.card{background:#fff;border:1px solid #e2e5ed;border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #18203308}.head{padding:15px 16px;display:flex;align-items:center;gap:12px}.head .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px}.head h2{font-size:17px;margin:0}.head small{color:#697286}.plus{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #d9deea;background:white;font-size:22px;cursor:pointer}.links{padding:5px 12px 13px}.link{display:flex;align-items:center;gap:10px;padding:10px 4px;border-radius:10px}.link:hover{background:#f6f7fb}.favicon{width:28px;height:28px;border-radius:8px;background:#eef1f8;display:grid;place-items:center;font-size:14px}.linkmain{min-width:0;flex:1}.linkmain b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.linkmain span{display:block;color:#7a8395;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dots{border:0;background:transparent;font-size:20px;cursor:pointer;color:#657086}.addcat{grid-column:1/-1;border:2px dashed #c8cde0;background:transparent;color:#5945dc;padding:20px;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer}
+.modalBg{position:fixed;inset:0;background:#09122580;display:none;align-items:center;justify-content:center;padding:20px}.modal{background:white;width:min(480px,100%);border-radius:18px;padding:24px;box-shadow:0 20px 60px #0003}.modal h2{margin-top:0}.close{float:right;border:0;background:transparent;font-size:22px;cursor:pointer}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #d7dce7;border-radius:10px;font-size:15px}.modalActions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.toast{position:fixed;right:22px;bottom:22px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 8px 30px #0002;display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(250px,1fr))}.side{width:210px}}
+@media(max-width:750px){.side{display:none}.main{padding:20px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><div class="logoIcon">🔗</div><div><b>My Resource Hub</b><small>ศูนย์รวมลิงก์สำคัญ</small></div></div>
+  <div class="nav">
+    <button class="active">⌂　หน้าหลัก</button><button>⌕　ค้นหา</button><button>▢　หมวดหมู่ทั้งหมด</button><button>☆　ลิงก์ที่ถูกใจ</button><button>♢　ถังขยะ</button>
+  </div>
+  <div class="tools">
+    <small>เครื่องมือ</small><button class="nav button" onclick="toggleTheme()">◐　ธีม</button>
+  </div>
+  <div class="profile"><div class="avatar">👤</div><div><b>โกศัลย์ จันทร</b><small style="display:block;color:#aeb8cf">Physics Teacher</small></div></div>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div><h1>ยินดีต้อนรับกลับมา! 👋</h1><p>จัดการลิงก์สำคัญของคุณได้อย่างง่ายดาย</p></div>
+    <div class="actions"><button class="btn primary" onclick="openCategoryModal()">＋ เพิ่มหมวดหมู่</button><button class="btn secondary" onclick="sortCards()">☷ จัดเรียง</button></div>
+  </div>
+  <div class="search">🔍 <input id="search" placeholder="ค้นหาลิงก์หรือหมวดหมู่..." oninput="render()"></div>
+  <section id="grid" class="grid"></section>
+</main>
+</div>
+
+<div id="modalBg" class="modalBg">
+ <div class="modal">
+   <button class="close" onclick="closeModal()">×</button>
+   <h2 id="modalTitle">🔗 เพิ่มลิงก์ใหม่</h2>
+   <div class="field"><label>ชื่อเว็บไซต์</label><input id="name" placeholder="เช่น Google Scholar"></div>
+   <div class="field"><label>URL</label><input id="url" placeholder="https://example.com"></div>
+   <div class="field" id="categoryField"><label>เลือกหมวดหมู่</label><select id="category"></select></div>
+   <div class="modalActions"><button class="btn secondary" onclick="closeModal()">ยกเลิก</button><button class="btn primary" onclick="saveItem()">บันทึก</button></div>
+ </div>
+</div>
+<div id="toast" class="toast">✅ บันทึกเรียบร้อยแล้ว</div>
+
+<script>
+const initial=[
+ {id:1,name:"วิจัย",icon:"🔬",color:"#efe8ff",items:[
+  ["Google Scholar","https://scholar.google.com"],["ฐานข้อมูล TCI","https://tci-thaijo.org"],["ScienceDirect","https://www.sciencedirect.com"],["ResearchGate","https://www.researchgate.net"]
+ ]},
+ {id:2,name:"I Lab",icon:"🧪",color:"#e3f6e9",items:[
+  ["iLab – Physics","https://ilab-ed.srru.ac.th"],["Virtual Lab – PhET","https://phet.colorado.edu"],["Labster","https://www.labster.com"]
+ ]},
+ {id:3,name:"การเรียน",icon:"📚",color:"#e5efff",items:[
+  ["Google Drive","https://drive.google.com"],["มหาวิทยาลัยราชภัฏสุรินทร์","https://www.srru.ac.th"]
+ ]},
+ {id:4,name:"การสอน",icon:"👨‍🏫",color:"#fff0d5",items:[
+  ["Canva","https://www.canva.com"],["PowerPoint Online","https://www.office.com"],["Google Forms","https://forms.google.com"]
+ ]},
+ {id:5,name:"เครื่องมือ",icon:"🛠️",color:"#ffe7f0",items:[
+  ["ChatGPT","https://chatgpt.com"],["Google","https://www.google.com"]
+ ]},
+ {id:6,name:"เอกสารสำคัญ",icon:"📁",color:"#edf7d8",items:[
+  ["เอกสารส่วนตัว","https://drive.google.com"],["เอกสารมหาวิทยาลัย","https://drive.google.com"]
+ ]}
+];
+let data=JSON.parse(localStorage.getItem("resourceHub")||"null")||initial;
+let mode="link", selectedCategory=null, editIndex=null;
+
+function save(){localStorage.setItem("resourceHub",JSON.stringify(data))}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("grid"); grid.innerHTML="";
+ data.forEach(cat=>{
+   const items=cat.items.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q));
+   if(q && !cat.name.toLowerCase().includes(q) && !items.length)return;
+   const card=document.createElement("article"); card.className="card";
+   card.innerHTML=`<div class="head" style="background:${cat.color}"><div class="icon">${cat.icon}</div><div><h2>${cat.name}</h2><small>${items.length} ลิงก์</small></div><button class="plus" onclick="openLinkModal(${cat.id})">＋</button></div><div class="links"></div>`;
+   const links=card.querySelector(".links");
+   items.forEach((x,i)=>{
+      const realIndex=cat.items.indexOf(x);
+      const row=document.createElement("div");row.className="link";
+      let host;try{host=new URL(x[1]).hostname.replace("www.","")}catch{host=x[1]}
+      row.innerHTML=`<div class="favicon">${cat.icon}</div><div class="linkmain"><b>${escapeHtml(x[0])}</b><span>${escapeHtml(host)}</span></div><button class="dots" title="แก้ไข/ลบ" onclick="manageLink(${cat.id},${realIndex})">⋮</button>`;
+      row.onclick=(e)=>{if(e.target.closest(".dots"))return; window.open(x[1],"_blank","noopener")};links.appendChild(row);
+   });
+   grid.appendChild(card);
+ });
+ const add=document.createElement("button");add.className="addcat";add.textContent="＋ เพิ่มหมวดหมู่ใหม่";add.onclick=openCategoryModal;grid.appendChild(add);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function openLinkModal(catId){mode="link";selectedCategory=catId;editIndex=null;document.getElementById("modalTitle").textContent="🔗 เพิ่มลิงก์ใหม่";document.getElementById("name").value="";document.getElementById("url").value="";fillCategories();document.getElementById("category").value=catId;document.getElementById("categoryField").style.display="block";document.getElementById("modalBg").style.display="flex";document.getElementById("name").focus()}
+function fillCategories(){document.getElementById("category").innerHTML=data.map(c=>`<option value="${c.id}">${c.icon} ${escapeHtml(c.name)}</option>`).join("")}
+function openCategoryModal(){mode="category";document.getElementById("modalTitle").textContent="📁 เพิ่มหมวดหมู่ใหม่";document.getElementById("name").value="";document.getElementById("url").value="";document.getElementById("categoryField").style.display="none";document.getElementById("modalBg").style.display="flex";document.getElementById("name").focus()}
+function closeModal(){document.getElementById("modalBg").style.display="none"}
+function saveItem(){
+ const n=document.getElementById("name").value.trim(), u=document.getElementById("url").value.trim();
+ if(!n){alert("กรุณาใส่ชื่อ");return}
+ if(mode==="category"){data.push({id:Date.now(),name:n,icon:"📂",color:"#eeeaff",items:[]});save();closeModal();render();toast("เพิ่มหมวดหมู่แล้ว");return}
+ if(!/^https?:\/\//i.test(u)){alert("URL ต้องขึ้นต้นด้วย https:// หรือ http://");return}
+ const cat=data.find(c=>c.id==document.getElementById("category").value);cat.items.push([n,u]);save();closeModal();render();toast("บันทึกลิงก์เรียบร้อยแล้ว")
+}
+function manageLink(catId,i){const cat=data.find(c=>c.id===catId);const choice=prompt(`จัดการ: ${cat.items[i][0]}\nพิมพ์ 1 = ลบ\nพิมพ์ 2 = แก้ไขชื่อ\nพิมพ์ 3 = แก้ไข URL`);if(choice==="1"){if(confirm("ลบลิงก์นี้หรือไม่?")){cat.items.splice(i,1);save();render();toast("ลบแล้ว")}}else if(choice==="2"){let n=prompt("ชื่อใหม่",cat.items[i][0]);if(n){cat.items[i][0]=n;save();render()}}else if(choice==="3"){let u=prompt("URL ใหม่",cat.items[i][1]);if(u){cat.items[i][1]=u;save();render()}}}
+function sortCards(){data.sort((a,b)=>a.name.localeCompare(b.name,"th"));save();render()}
+function toast(t){const x=document.getElementById("toast");x.textContent="✅ "+t;x.style.display="block";setTimeout(()=>x.style.display="none",1800)}
+function toggleTheme(){document.body.classList.toggle("dark");document.body.style.background=document.body.classList.contains("dark")?"#111827":"#f6f7fb"}
+render();
+</script>
+</body>
+</html>
