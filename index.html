@@ -55,27 +55,11 @@
 <div id="toast" class="toast">✅ บันทึกเรียบร้อยแล้ว</div>
 
 <script>
-const initial=[
- {id:1,name:"วิจัย",icon:"🔬",color:"#efe8ff",items:[
-  ["Google Scholar","https://scholar.google.com"],["ฐานข้อมูล TCI","https://tci-thaijo.org"],["ScienceDirect","https://www.sciencedirect.com"],["ResearchGate","https://www.researchgate.net"]
- ]},
- {id:2,name:"I Lab",icon:"🧪",color:"#e3f6e9",items:[
-  ["iLab – Physics","https://ilab-ed.srru.ac.th"],["Virtual Lab – PhET","https://phet.colorado.edu"],["Labster","https://www.labster.com"]
- ]},
- {id:3,name:"การเรียน",icon:"📚",color:"#e5efff",items:[
-  ["Google Drive","https://drive.google.com"],["มหาวิทยาลัยราชภัฏสุรินทร์","https://www.srru.ac.th"]
- ]},
- {id:4,name:"การสอน",icon:"👨‍🏫",color:"#fff0d5",items:[
-  ["Canva","https://www.canva.com"],["PowerPoint Online","https://www.office.com"],["Google Forms","https://forms.google.com"]
- ]},
- {id:5,name:"เครื่องมือ",icon:"🛠️",color:"#ffe7f0",items:[
-  ["ChatGPT","https://chatgpt.com"],["Google","https://www.google.com"]
- ]},
- {id:6,name:"เอกสารสำคัญ",icon:"📁",color:"#edf7d8",items:[
-  ["เอกสารส่วนตัว","https://drive.google.com"],["เอกสารมหาวิทยาลัย","https://drive.google.com"]
- ]}
+["ชื่อผลงานของคุณ", "https://ลิงก์งานของคุณ.com"]
+
 ];
-let data=JSON.parse(localStorage.getItem("resourceHub")||"null")||initial;
+let data = initial;
+
 let mode="link", selectedCategory=null, editIndex=null;
 
 function save(){localStorage.setItem("resourceHub",JSON.stringify(data))}
